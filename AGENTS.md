@@ -22,4 +22,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 ## Homepage memories (December 10, 2026)
 
-The homepage memories section is a scattered pile of polaroid-style photos (no carousel or arrows) under the headline "Two Bears & a Hound, All Year Round", with no kicker line beneath it. Each photo keeps its own tilt and nudge; hover or keyboard focus straightens it and lifts it to the top.
+The homepage memories section stays a horizontal scrolling row of tilted, polaroid-framed photos with arrow buttons. Its headline is "Two Bears & a Hound, All Year Round", with no kicker line and no divider rule above the section. An overlapping "photo pile" layout was tried and rejected as too big a change.

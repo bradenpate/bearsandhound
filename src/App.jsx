@@ -67,18 +67,33 @@ const memoryDescriptions = [
   'Red wine over dinner together', 'A black and white family group portrait',
 ];
 
-// A loose, hand-dropped scatter: each photo gets its own tilt and nudge.
-const pileTilts = [-6, 4, -2, 7, -5, 3, -8, 5, -3, 6, -4, 2, -7, 4, -1, 6, -5];
-const pileNudges = [0, 14, -8, 10, -12, 6, 16, -6, 8, -14, 4, 12, -10, 2, 18, -4, 10];
-
 function Memories() {
-  return <section className="memories" aria-labelledby="memories-title">
+  const rail = useRef(null);
+  const [position, setPosition] = useState(0);
+  function memoryStep(el) {
+    const first = el.firstElementChild;
+    const second = first?.nextElementSibling;
+    return second ? second.offsetLeft - first.offsetLeft : el.clientWidth;
+  }
+  function move(direction) {
+    const el = rail.current;
+    if (!el) return;
+    const step = memoryStep(el);
+    const current = Math.round(el.scrollLeft / step);
+    const visible = Math.max(1, Math.round(el.clientWidth / step));
+    const max = Math.max(0, content.memories.length - visible);
+    let target = current + direction;
+    if (target > max) target = 0;
+    if (target < 0) target = max;
+    el.scrollTo({left:target * step, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    setPosition(target);
+  }
+  return <section className="memories" aria-labelledby="memories-title" aria-roledescription="carousel">
     <h2 className="section-title" id="memories-title">TWO BEARS &amp; A HOUND, ALL YEAR ROUND</h2>
-    <ul className="memory-pile">
-      {content.memories.map((image,i) => <li className="memory-photo" key={image} tabIndex="0" style={{'--tilt':`${pileTilts[i % pileTilts.length]}deg`,'--nudge':`${pileNudges[i % pileNudges.length]}px`}}>
-        <img src={asset(image)} alt={memoryDescriptions[i] || 'A memory from 2025'} loading="lazy" width="768" height="1024" />
-      </li>)}
-    </ul>
+    <div className="memory-wrap"><div className="memory-rail" ref={rail} onScroll={e => { const el = e.currentTarget; setPosition(Math.round(el.scrollLeft / memoryStep(el))); }} tabIndex="0" aria-label="2025 photo memories. Scroll to browse." onKeyDown={e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault();move(e.key === 'ArrowRight' ? 1 : -1); } }}>
+      {content.memories.map((image,i) => <div className="memory-photo" key={image}><img src={asset(image)} alt={memoryDescriptions[i] || 'A memory from 2025'} loading="lazy" width="768" height="1024" /></div>)}
+    </div><button className="memory-prev" onClick={() => move(-1)} aria-label="Previous memory"><img src={asset('6tTbkXggWgQCAJ4DO2QEdXXmgM.svg')} alt="" /></button><button className="memory-next" onClick={() => move(1)} aria-label="Next memory"><img src={asset('11KSGbIZoRSg4pjdnUoif6MKHI.svg')} alt="" /></button></div>
+    <span className="sr-only" aria-live="polite">Showing memories starting at {position + 1} of {content.memories.length}</span>
   </section>;
 }
 function Home() {
