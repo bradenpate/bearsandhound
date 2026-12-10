@@ -201,8 +201,7 @@ main:focus { outline: none; }
 .memories {
   max-width: 1280px;
   margin: 78px auto 88px;
-  padding: 36px var(--gutter) 0;
-  border-top: 1px solid var(--rule);
+  padding: 0 var(--gutter);
 }
 .memory-pile {
   list-style: none;
@@ -449,7 +448,7 @@ main:focus { outline: none; }
   .category-wine .category-object { height: 164px; }
   .category-tools .category-object { height: 151px; }
   .section-title { font-size: 29px; margin-bottom: 20px; }
-  .memories { margin: 52px 0 60px; padding-top: 28px; }
+  .memories { margin: 52px 0 60px; }
   .memory-pile { padding: 6px 16px 28px; }
   .memory-photo { width: 44%; max-width: 190px; margin: -8px -10px; }
   .memory-photo > img { border-width: 6px; border-bottom-width: 22px; }
