@@ -74,7 +74,6 @@ const pileNudges = [0, 14, -8, 10, -12, 6, 16, -6, 8, -14, 4, 12, -10, 2, 18, -4
 function Memories() {
   return <section className="memories" aria-labelledby="memories-title">
     <h2 className="section-title" id="memories-title">TWO BEARS &amp; A HOUND, ALL YEAR ROUND</h2>
-    <p className="memories-kicker">2025, in a pile of snapshots</p>
     <ul className="memory-pile">
       {content.memories.map((image,i) => <li className="memory-photo" key={image} tabIndex="0" style={{'--tilt':`${pileTilts[i % pileTilts.length]}deg`,'--nudge':`${pileNudges[i % pileNudges.length]}px`}}>
         <img src={asset(image)} alt={memoryDescriptions[i] || 'A memory from 2025'} loading="lazy" width="768" height="1024" />

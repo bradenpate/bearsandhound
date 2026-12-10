@@ -204,14 +204,6 @@ main:focus { outline: none; }
   padding: 36px var(--gutter) 0;
   border-top: 1px solid var(--rule);
 }
-.memories > .section-title { margin-bottom: 6px; }
-.memories-kicker {
-  text-align: center;
-  font-size: 21px;
-  font-style: italic;
-  margin-bottom: 34px;
-  opacity: .8;
-}
 .memory-pile {
   list-style: none;
   display: flex;
